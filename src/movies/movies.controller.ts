@@ -1,4 +1,4 @@
-import { Controller, Delete, Get, Param, Post, Put, } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Query, } from '@nestjs/common';
 
 @Controller('movies')
 export class MoviesController {
@@ -7,24 +7,33 @@ export class MoviesController {
     getAll():string{
         return '全ての映画リスト返却'
     }
+    
+    @Get('search')
+    search(@Query('year') year:string){
+        return `${year}年作の映画を検索中`
+    }
 
-    @Get('/:id')
+    @Get(':id')
     getOne(@Param('id') id:string):string{
         return `IDの${id}の映画を返却`
     }
 
     @Post()
-    create():string{
-        return '新しい映画を追加' 
+    create(@Body() newMovie:any):string{
+        return newMovie
     }
 
-    @Delete('/:id')
+    @Delete(':id')
     remove(@Param('id') id:string):string{
         return `IDの${id}の映画を削除`
     }
 
-    @Put('/:id')
-    update(@Param('id') id:string){
-        return `IDの${id}の映画を修正`
+    @Put(':id')
+    update(@Param('id') id:string, @Body() updateMovie:any){
+        return {
+            updatedMovie:id,
+            ...updateMovie
+        }
     }
+
 }
