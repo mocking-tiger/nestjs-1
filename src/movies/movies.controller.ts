@@ -27,7 +27,7 @@ export class MoviesController {
     }
 
     @Delete(':id')
-    delete(@Param('id') id:string):boolean{
+    delete(@Param('id') id:string){
         return this.movieService.deleteOne(id)
     }
 

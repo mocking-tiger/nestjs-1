@@ -15,9 +15,9 @@ export class MoviesService {
         return movie
     }
 
-    deleteOne(id:string):boolean{
-        this.movies.filter(m=>m.id!==+id)
-        return true
+    deleteOne(id:string){
+        this.getOne(id)
+        this.movies = this.movies.filter(m=>m.id!==+id)
     }
 
     create(newMovie:Movie):Movie[]{
