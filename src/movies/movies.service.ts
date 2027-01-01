@@ -27,4 +27,13 @@ export class MoviesService {
         })
         return this.movies
     }
+
+    update(id:string, updateMovie:any){
+        const movie = this.getOne(id)
+        this.deleteOne(id)
+        this.movies.push({...movie, ...updateMovie})
+        return this.movies
+    }
+
+
 }

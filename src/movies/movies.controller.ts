@@ -27,16 +27,13 @@ export class MoviesController {
     }
 
     @Delete(':id')
-    delete(@Param('id') id:string){
+    deleteOne(@Param('id') id:string){
         return this.movieService.deleteOne(id)
     }
 
     @Put(':id')
     update(@Param('id') id:string, @Body() updateMovie:any){
-        return {
-            updatedMovie:id,
-            ...updateMovie
-        }
+        return this.movieService.update(id, updateMovie)
     }
 
 }
